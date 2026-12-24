@@ -18,8 +18,9 @@ PyObject* chrIsDead(PyObject* poSelf, PyObject* poArgs)
 		{ "RaceToSex",					chrRaceToSex,							METH_VARARGS },
 
 ///Add
+#if defined(KD_REMOTE_CALL)
 		{ "IsDead",						chrIsDead,								METH_VARARGS },
-		
+#endif	
 
 //Find
 	PyModule_AddIntConstant(poModule, "NEW_AFFECT_DRAGON_SOUL_DECK1",		CInstanceBase::NEW_AFFECT_DRAGON_SOUL_DECK1);
