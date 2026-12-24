@@ -16,7 +16,7 @@ ESex GET_SEX(LPCHARACTER ch);
 
 		bool	IsRemoteCallNPC() const { return IsNPC() && GetRaceNum() == MOB_VNUM_REMOTE_CALL_NPC; }
 		void	SetOnlyVisibleTo(DWORD dwPID) { m_dwOnlyVisibleToPID = dwPID; }
-		bool	CanBeSeenBy(LPCHARACTER viewer) const;
+		bool	IsRemoteNpcVisibleTo(LPCHARACTER viewer) const;
 
 		DWORD	GetRemoteCallNPCVID() const { return m_dwRemoteCallNPCVID; }
 		DWORD	GetRemoteCallEnd() const { return m_dwRemoteCallEnd; }
