@@ -4,7 +4,6 @@
 			break;
 
 ///Add
-
 #if defined(KD_REMOTE_CALL)
 		case PLAYER_CMD_REMOTE_CALL:
 			ch->RemoteCall_Command(p->subCmd);
