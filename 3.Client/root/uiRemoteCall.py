@@ -177,8 +177,7 @@ class RemoteCallWindow(ui.ScriptWindow):
 	def __SendCommand(self, sub_cmd):
 		if not self.__is_requesting:
 			if not chr.IsDead():
-				# net.SendCommandPacket(remoteCall.PLAYER_CMD_REMOTE_CALL, sub_cmd)
-				net.SendChatPacket("/cmd_remote_call %d" % sub_cmd)
+				net.SendCommandPacket(net.PLAYER_CMD_REMOTE_CALL, sub_cmd)
 				self.__is_requesting = True
 				self.CloseDialog()
 
