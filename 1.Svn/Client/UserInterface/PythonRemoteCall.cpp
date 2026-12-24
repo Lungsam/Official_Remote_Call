@@ -15,6 +15,8 @@
 
 #include "../gamelib/ItemManager.h"
 
+#include <unordered_set>
+
 CPythonRemoteCall::CPythonRemoteCall()
 	: m_poHandler(nullptr), m_dwSummonTimeEnd(0)
 {
@@ -29,7 +31,9 @@ void CPythonRemoteCall::Destroy()
 {
 	if (m_poHandler)
 	{
-		Py_DECREF(m_poHandler);
+		if (Py_IsInitialized())
+			Py_DECREF(m_poHandler);
+
 		m_poHandler = nullptr;
 	}
 	m_dwSummonTimeEnd = 0;
@@ -47,6 +51,7 @@ void CPythonRemoteCall::SetHandler(PyObject* poHandler)
 
 bool CPythonRemoteCall::CanSummonOnMap() const
 {
+	// static const std::unordered_set<std::string> s_setBlockedMaps =
 	static const std::unordered_set<std::string> s_setBlockedMaps =
 	{
 		// Sungzi
