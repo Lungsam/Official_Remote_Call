@@ -9,10 +9,16 @@ if app.KD_REMOTE_CALL:
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
 
- 
-# Add
+# Replace with (Note: Must be placed BEFORE ui.ScriptWindow.__init__):
+	def __init__(self):
 		if app.KD_REMOTE_CALL:
 			self.remote_call_window = None
+		ui.ScriptWindow.__init__(self)
+
+	def __init__(self):
+		if app.KD_REMOTE_CALL:
+			self.remote_call_window = None		
+		ui.ScriptWindow.__init__(self)	
 
 # Find
 	def __del__(self):
