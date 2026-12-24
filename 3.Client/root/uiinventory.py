@@ -28,9 +28,6 @@ if app.KD_REMOTE_CALL:
 
 		ui.ScriptWindow.Show(self)
 
-		self.RefreshItemSlot()
-		self.RefreshStatus()
-
 # Add
 		if app.KD_REMOTE_CALL:
 			if self.remote_call_window:
