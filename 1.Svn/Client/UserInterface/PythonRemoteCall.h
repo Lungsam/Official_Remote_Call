@@ -24,7 +24,6 @@ class CPythonRemoteCall : public CSingleton<CPythonRemoteCall>
 		{
 			REMOTE_CALL_ITEM_MAX_DURATION_SEC = 86400000,
 			MOB_VNUM_REMOTE_CALL_NPC = 20874,
-			PLAYER_CMD_REMOTE_CALL = 54,
 		};
 
 		CPythonRemoteCall();
